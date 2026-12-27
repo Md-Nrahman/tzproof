@@ -1,0 +1,45 @@
+{
+  "name": "tzproof",
+  "version": "0.1.0",
+  "description": "Run your test suite in other time zones and on other dates, to find the tests and code that only work where and when you wrote them.",
+  "keywords": [
+    "timezone",
+    "time zone",
+    "dst",
+    "daylight saving",
+    "date",
+    "testing",
+    "flaky",
+    "leap year",
+    "jest",
+    "vitest",
+    "mocha",
+    "cli"
+  ],
+  "license": "MIT",
+  "author": "Md-Nrahman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Md-Nrahman/tzproof.git"
+  },
+  "type": "module",
+  "bin": {
+    "tzproof": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "mocha": "^12.0.3",
+    "vitest": "^5.1.2"
+  }
+}
