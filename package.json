@@ -1,6 +1,6 @@
 {
   "name": "tzproof",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run your test suite in other time zones and on other dates, to find the tests and code that only work where and when you wrote them.",
   "keywords": [
     "timezone",
