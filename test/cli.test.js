@@ -92,6 +92,7 @@ test('explains wrong options', async () => {
     [['--at', '2027-04-31T10:00', 'node', '-e', '0'], /"2027-04-31T10:00" is not a date/],
     [['--only', 'x', 'npm', 'test'], /no scenario "x"/],
     [['--jobs', '0', 'npm', 'test'], /--jobs must be a number/],
+    [['--jobs', '0.5', 'node', '-e', '0'], /--jobs must be a whole number/],
     [[], /give the command/],
   ]) {
     const {code, output} = await tzproof(args);

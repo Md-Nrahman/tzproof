@@ -169,6 +169,10 @@ async function main() {
   }
 
   const jobs = positiveNumber('jobs');
+  if (!Number.isInteger(jobs)) {
+    stop('--jobs must be a whole number');
+  }
+
   const folder = makeWorkFolder();
   const settings = {folder, timeout: options.timeout === undefined ? undefined : positiveNumber('timeout') * 1000};
 
