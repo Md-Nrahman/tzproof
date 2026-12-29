@@ -2,7 +2,7 @@
 import process from 'node:process';
 import {parseArgs, styleText} from 'node:util';
 import {rmSync} from 'node:fs';
-import {defaultScenarios, isZone} from '../src/scenarios.js';
+import {defaultScenarios, isCalendarDay, isZone} from '../src/scenarios.js';
 import {killAll, makeWorkFolder, runScenario} from '../src/run.js';
 import {describeTime, failedTests, HINTS, whyNotTested} from '../src/report.js';
 
@@ -77,7 +77,7 @@ function chooseScenarios() {
       // A date without an offset is the local time of the zone of the scenario
       process.env.TZ = options.tz ?? process.env.TZ ?? new Intl.DateTimeFormat().resolvedOptions().timeZone;
       at = new Date(/^\d{4}-\d\d-\d\d$/.test(options.at) ? `${options.at}T12:00` : options.at).getTime();
-      if (Number.isNaN(at)) {
+      if (Number.isNaN(at) || !isCalendarDay(options.at)) {
         stop(`"${options.at}" is not a date. Use a date like 2027-03-28 or 2027-03-28T02:30.`);
       }
     }

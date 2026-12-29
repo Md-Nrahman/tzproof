@@ -88,6 +88,8 @@ test('explains wrong options', async () => {
   for (const [args, message] of [
     [['--tz', 'Mars/Base', 'npm', 'test'], /"Mars\/Base" is not a time zone/],
     [['--at', 'soon', 'npm', 'test'], /"soon" is not a date/],
+    [['--at', '2027-02-29', 'node', '-e', '0'], /"2027-02-29" is not a date/],
+    [['--at', '2027-04-31T10:00', 'node', '-e', '0'], /"2027-04-31T10:00" is not a date/],
     [['--only', 'x', 'npm', 'test'], /no scenario "x"/],
     [['--jobs', '0', 'npm', 'test'], /--jobs must be a number/],
     [[], /give the command/],

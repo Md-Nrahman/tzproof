@@ -49,6 +49,12 @@ export function isZone(zone) {
   }
 }
 
+/** False for a day like 2027-02-29, which `new Date` moves to March 1. */
+export function isCalendarDay(date) {
+  const [, year, month, day] = /^(\d{4})-(\d\d)-(\d\d)/.exec(date) ?? [];
+  return day === undefined || Number(day) <= new Date(Date.UTC(Number(year), Number(month), 0)).getUTCDate();
+}
+
 /**
  * Scenarios have a `tz` (undefined: the zone of this computer), an `at` (undefined: the
  * current time) or both. The dates are always in the future, so they never get old.
